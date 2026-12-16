@@ -55,7 +55,9 @@ jobs:
 
   deploy:
     needs: image
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Deploy only when the AWS host exists. The AWS account was closed in Dec 2026,
+    # so the job is skipped until the repository variable DEPLOY_ENABLED is set to "true".
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       id-token: write # OIDC to AWS, no stored keys
