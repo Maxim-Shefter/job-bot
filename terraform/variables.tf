@@ -13,19 +13,19 @@ variable "instance_type" {
 variable "image" {
   description = "Public container image the host runs."
   type        = string
-  default     = "ghcr.io/maxyana84-lab/job-bot"
+  default     = "ghcr.io/maxim-shefter/job-bot"
 }
 
 variable "github_repo" {
   description = "GitHub repo (owner/name) allowed to deploy via OIDC."
   type        = string
-  default     = "maxyana84-lab/job-bot"
+  default     = "Maxim-Shefter/job-bot"
 }
 
 variable "github_repo_immutable" {
   description = "Same repo in GitHub's immutable 'owner@id/repo@id' form, which newer OIDC tokens use in 'sub'."
   type        = string
-  default     = "maxyana84-lab@269995205/job-bot@1409142275"
+  default     = "Maxim-Shefter@269995205/job-bot@1409142275"
 }
 
 variable "ssm_prefix" {
